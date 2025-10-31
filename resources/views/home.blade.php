@@ -21,6 +21,22 @@
                 <button>Save Post</button>
             </form>
         </div>
+
+        <div style="border: 3px solid black; padding: 5px; margin: 5px">
+            <h2>All Posts</h2>
+            @foreach ($posts as $post)
+                <div style="background: gray; padding: 10px; margin: 10px">
+                    <h3>{{$post['title']}} by {{$post->user->name}}</h3>
+                    <p>{{$post['body']}}</p>
+                    <p><a href="/edit-post/{{$post->id}}">Edit Post</a></p>
+                    <form action="/delete-post/{{$post->id}}" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button>Delete</button>
+                    </form>
+                </div>
+            @endforeach
+        </div>
     @else
         <div style="border: 3px solid black; padding: 5px; margin: 5px">
             <h2>Register</h2>
